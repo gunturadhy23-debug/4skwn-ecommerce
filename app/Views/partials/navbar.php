@@ -11,8 +11,8 @@ $badgeClass = ($cartCount ?? 0) > 0 ? '' : 'd-none';
 <header class="sticky-top">
   <nav class="navbar navbar-expand-lg navbar-4skwn" aria-label="Navigasi utama">
     <div class="container">
-      <a class="navbar-brand brand-lockup m-0" href="<?= site_url('/') ?>" aria-label="4SKWN Home">
-        <img src="<?= base_url('assets/img/logo-4skwn-dark.png') ?>" alt="Logo 4SKWN" width="26" height="26">
+      <a class="navbar-brand brand-lockup me-0" href="<?= site_url('/') ?>" aria-label="4SKWN Home">
+        <img src="<?= base_url('assets/img/logo-4skwn-dark.png') ?>" alt="Logo 4SKWN" width="34" height="34">
         <span class="brand-wordmark">4SKWN</span>
       </a>
 

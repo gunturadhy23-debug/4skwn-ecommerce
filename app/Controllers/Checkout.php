@@ -36,7 +36,8 @@ class Checkout extends BaseController
             'address'        => 'required|min_length[5]|max_length[255]',
             'postal'         => 'required|min_length[3]|max_length[15]',
             'shippingMethod' => 'required|in_list[regular,express]',
-            'paymentMethod'  => 'required|max_length[100]',
+            'paymentMethod'  => 'required|in_list[Virtual Account Bank Transfer,COD (Bayar di Tempat)]',
+            'vaBank'         => 'permit_empty|in_list[BCA,BNI,MANDIRI,BRI]',
         ];
 
         $messages = [
@@ -56,6 +57,16 @@ class Checkout extends BaseController
 
         $shippingMethod = (string) $this->request->getPost('shippingMethod');
         $paymentMethod  = (string) $this->request->getPost('paymentMethod');
+        $vaBank         = (string) ($this->request->getPost('vaBank') ?: 'BCA');
+        $vaPrefixes     = [
+            'BCA'     => '8804 0812 3456 7890',
+            'BNI'     => '8808 0812 3456 7890',
+            'MANDIRI' => '8902 0812 3456 7890',
+            'BRI'     => '8881 0812 3456 7890',
+        ];
+        $paymentDisplay = $paymentMethod === 'Virtual Account Bank Transfer'
+            ? 'Virtual Account — ' . $vaBank
+            : $paymentMethod;
         $summary        = $this->cartService->getSummary($shippingMethod);
         $orderId        = '4SKWN-2026-' . random_int(1000, 9999);
 
@@ -70,7 +81,9 @@ class Checkout extends BaseController
                 'city'    => trim((string) $this->request->getPost('city')),
                 'postal'  => trim((string) $this->request->getPost('postal')),
             ],
-            'paymentMethod' => $paymentMethod,
+            'paymentMethod' => $paymentDisplay,
+            'vaBank'        => $paymentMethod === 'Virtual Account Bank Transfer' ? $vaBank : null,
+            'vaNumber'      => $paymentMethod === 'Virtual Account Bank Transfer' ? ($vaPrefixes[$vaBank] ?? $vaPrefixes['BCA']) : null,
             'promoCode'     => $summary['promoCode'],
             'discount'      => $summary['discount'],
             'shippingCost'  => $summary['shippingCost'],

@@ -36,7 +36,7 @@ class Pages extends BaseController
         return $this->renderPage('pages/contact', [
             'activePage'      => 'contact',
             'pageTitle'       => 'Contact & FAQ — 4SKWN',
-            'metaDescription' => 'Hubungi tim 4SKWN atau baca pertanyaan yang sering diajukan seputar ukuran, pengiriman, dan prototype website.',
+            'metaDescription' => 'Hubungi tim 4SKWN atau baca pertanyaan yang sering diajukan seputar ukuran, pengiriman, dan demo website.',
             'validation'      => session('contact_errors') ?? [],
         ]);
     }

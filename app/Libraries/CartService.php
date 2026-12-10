@@ -198,7 +198,7 @@ class CartService
             'orderId'       => '4SKWN-2026-DEMO',
             'date'          => date('d F Y'),
             'customer'      => [
-                'name'    => 'Pengunjung Prototype',
+                'name'    => 'Pengunjung Demo',
                 'email'   => 'demo@4skwn.example',
                 'phone'   => '0812-0000-0000',
                 'address' => 'Jl. Senopati No. 48',

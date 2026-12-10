@@ -1,6 +1,6 @@
 /* ==========================================================================
    4SKWN — Minimalist Monochrome Streetwear Design System
-   Bootstrap 5 Compatible | Static Frontend Prototype
+   Bootstrap 5 Compatible | CodeIgniter 4 E-Commerce Demo
    ========================================================================== */
 
 :root {
@@ -203,11 +203,11 @@ img {
 .brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.65rem;
 }
 
 .brand-lockup img {
-  height: 26px;
+  height: 34px;
   width: auto;
   object-fit: contain;
 }
@@ -215,11 +215,21 @@ img {
 .brand-wordmark {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: 1.28rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--skwn-pure-black);
   line-height: 1;
+}
+
+.navbar-4skwn .navbar-brand {
+  margin-left: -0.25rem;
+}
+
+@media (min-width: 992px) {
+  .navbar-4skwn .navbar-brand {
+    margin-left: -1.15rem;
+  }
 }
 
 .nav-links-4skwn .nav-link {
@@ -1030,12 +1040,60 @@ img {
   border: 1px solid var(--skwn-border);
 }
 
-.prototype-notice {
+.demo-notice {
   background-color: var(--skwn-surface);
   border-left: 3px solid var(--skwn-pure-black);
   padding: 0.85rem 1rem;
   font-size: 0.8rem;
   color: var(--skwn-text);
+}
+
+.payment-subpanel {
+  background-color: var(--skwn-surface);
+  border-top: 1px solid var(--skwn-border);
+  padding: 1.1rem;
+}
+
+.va-bank-pill {
+  border: 1px solid var(--skwn-border-dark);
+  background-color: var(--skwn-white);
+  min-width: 102px;
+  height: 48px;
+  padding: 0.45rem 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast);
+  opacity: 0.78;
+}
+
+.va-bank-pill:hover {
+  border-color: var(--skwn-black);
+  opacity: 1;
+}
+
+.va-bank-pill.active {
+  background-color: var(--skwn-white);
+  border-color: var(--skwn-pure-black);
+  box-shadow: inset 0 0 0 1px var(--skwn-pure-black);
+  opacity: 1;
+}
+
+.va-bank-logo {
+  max-height: 24px;
+  max-width: 78px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.va-mini-logo {
+  height: 14px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  opacity: 0.85;
 }
 
 /* Toast Notification */
@@ -1136,8 +1194,15 @@ img {
   .product-card-quickadd {
     opacity: 1;
     transform: translateY(0);
-    position: static;
-    margin-top: 0.65rem;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    padding: 0.48rem 0.4rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
   }
 
   .cart-item-thumb {

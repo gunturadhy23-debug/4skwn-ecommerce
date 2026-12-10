@@ -102,7 +102,7 @@ $defaultSize  = $product['sizes'][0] ?? 'L';
               </div>
               <button type="submit" id="pdp-add-to-cart" class="btn-4skwn-primary flex-grow-1">ADD TO BAG</button>
             </div>
-            <button type="submit" name="buy_now" value="1" id="pdp-buy-now" class="btn-4skwn-outline w-100 mt-2">BUY NOW (PROTOTYPE CHECKOUT)</button>
+            <button type="submit" name="buy_now" value="1" id="pdp-buy-now" class="btn-4skwn-outline w-100 mt-2">BUY NOW</button>
           </div>
         </form>
 
@@ -144,7 +144,7 @@ $defaultSize  = $product['sizes'][0] ?? 'L';
             <div id="specCare" class="accordion-collapse collapse" data-bs-parent="#pdpSpecsAccordion">
               <div class="accordion-body">
                 <div><strong>Perawatan:</strong> <?= esc($product['specs']['care']) ?></div>
-                <div class="mt-1"><strong>Pengiriman:</strong> Gratis ongkir untuk pembelian di atas Rp 750.000 (simulasi prototype).</div>
+                <div class="mt-1"><strong>Pengiriman:</strong> Gratis ongkir untuk pembelian di atas Rp 750.000 (simulasi demo).</div>
               </div>
             </div>
           </div>

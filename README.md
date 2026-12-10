@@ -1,8 +1,8 @@
 # 4SKWN — Modern Streetwear E-Commerce (CodeIgniter 4)
 
-Website e-commerce prototype untuk brand fashion streetwear modern **4SKWN**, yang telah dikonversi menjadi **CodeIgniter 4 (v4.7.7)** dengan arsitektur **MVC (Model-View-Controller)**, **PHP Session**, dan proteksi **CSRF**. Dirancang dengan estetika minimalis monokrom (hitam, putih, abu-abu), Bootstrap 5, dan Vanilla JavaScript.
+Website e-commerce demo untuk brand fashion streetwear modern **4SKWN**, yang telah dikonversi menjadi **CodeIgniter 4 (v4.7.7)** dengan arsitektur **MVC (Model-View-Controller)**, **PHP Session**, dan proteksi **CSRF**. Dirancang dengan estetika minimalis monokrom (hitam, putih, abu-abu), Bootstrap 5, dan Vanilla JavaScript.
 
-> **Catatan Prototype:**  
+> **Catatan Demo:**  
 > Project ini berjalan **tanpa database** (katalog produk & lookbook dikelola melalui in-memory array model di PHP, sedangkan keranjang belanja, kode promo `4SKWN10`, dan simulasi konfirmasi pesanan disimpan di server melalui **CodeIgniter 4 Session**). Tidak ada integrasi payment gateway nyata maupun penyimpanan ke database.
 
 ---

@@ -4,7 +4,7 @@
 <section class="section-py">
   <div class="container" style="max-width: 820px;">
     <div class="border p-4 p-md-5">
-      <div class="d-flex align-items-center gap-3 mb-3">
+      <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom">
         <span class="bg-black text-white d-inline-flex align-items-center justify-content-center" style="width:36px; height:36px;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
         </span>
@@ -12,10 +12,6 @@
           <div class="hero-eyebrow mb-0">SIMULATED ORDER CONFIRMED</div>
           <h1 class="h3 font-display fw-bold text-uppercase mb-0">TERIMA KASIH ATAS PESANAN ANDA</h1>
         </div>
-      </div>
-
-      <div class="prototype-notice my-4">
-        <strong>Pemberitahuan Prototype:</strong> Ini adalah ringkasan pesanan simulasi (<code>CodeIgniter 4 Session</code>). Pembayaran tidak diproses secara nyata dan data pesanan tidak disimpan ke database.
       </div>
 
       <div class="row g-4 border-bottom pb-4 mb-4 small">
@@ -30,6 +26,9 @@
         <div class="col-sm-4">
           <div class="text-secondary text-uppercase font-display" style="font-size:0.68rem; letter-spacing:0.1em;">Metode Pembayaran</div>
           <div class="fw-semibold mt-1" id="conf-payment-method"><?= esc($order['paymentMethod']) ?></div>
+          <?php if (! empty($order['vaNumber'])): ?>
+            <div class="text-secondary mt-1" style="font-size:0.75rem;">No. VA: <?= esc($order['vaNumber']) ?></div>
+          <?php endif; ?>
         </div>
       </div>
 
@@ -72,7 +71,6 @@
 
       <div class="d-flex flex-wrap gap-3 pt-2">
         <a href="<?= site_url('shop') ?>" class="btn-4skwn-primary">CONTINUE SHOPPING</a>
-        <button type="button" onclick="window.print()" class="btn-4skwn-outline">CETAK RINGKASAN</button>
       </div>
     </div>
   </div>
