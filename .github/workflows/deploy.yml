@@ -18,13 +18,14 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
           GITHUB_REPO: ${{ github.repository }}
           DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          PUBLIC_PATH: ${{ secrets.PUBLIC_PATH }}
         with:
           host: ${{ secrets.SSH_HOST }}
           port: ${{ secrets.SSH_PORT || 22 }}
           username: ${{ secrets.SSH_USERNAME }}
           key: ${{ secrets.SSH_KEY }}
           password: ${{ secrets.SSH_PASSWORD }}
-          envs: GH_TOKEN,GITHUB_REPO,DEPLOY_PATH
+          envs: GH_TOKEN,GITHUB_REPO,DEPLOY_PATH,PUBLIC_PATH
           script: |
             set -e
 
@@ -71,6 +72,22 @@ jobs:
               PATH="$(dirname "$PHP_BIN"):$PATH" "$COMPOSER_BIN" install --no-dev --no-interaction --prefer-dist --optimize-autoloader
             else
               "$PHP_BIN" "$COMPOSER_BIN" install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+            fi
+
+            if [ -n "$PUBLIC_PATH" ]; then
+              echo "==> Sinkronisasi public assets ke $PUBLIC_PATH (tanpa menimpa index.php)..."
+              mkdir -p "$PUBLIC_PATH/assets"
+              if command -v rsync >/dev/null 2>&1; then
+                rsync -a --delete "$DEPLOY_PATH/public/assets/" "$PUBLIC_PATH/assets/"
+              else
+                rm -rf "$PUBLIC_PATH/assets"
+                cp -a "$DEPLOY_PATH/public/assets" "$PUBLIC_PATH/assets"
+              fi
+              for f in .htaccess favicon.ico robots.txt; do
+                if [ -f "$DEPLOY_PATH/public/$f" ]; then
+                  cp -f "$DEPLOY_PATH/public/$f" "$PUBLIC_PATH/$f"
+                fi
+              done
             fi
 
             if [ -f ".env" ]; then
