@@ -20,7 +20,7 @@
   <!-- Bootstrap 5.3.3 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
     crossorigin="anonymous">
-  <link rel="stylesheet" href="<?= base_url('assets/css/styles.css?v=9') ?>">
+  <link rel="stylesheet" href="<?= base_url('assets/css/styles.css?v=11') ?>">
 </head>
 
 <body

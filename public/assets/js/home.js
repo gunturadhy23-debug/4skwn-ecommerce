@@ -18,6 +18,7 @@
       const heroCtaPrimary = document.getElementById("hero-cta-primary");
       const heroCtaSecondary = document.getElementById("hero-cta-secondary");
       const heroImage = document.getElementById("hero-image");
+      const heroVideo = document.getElementById("hero-video");
       const heroCurrent = document.getElementById("hero-counter-current");
       const heroTotal = document.getElementById("hero-counter-total");
 
@@ -31,8 +32,27 @@
         heroCtaPrimary.href = slide.ctaPrimaryHref;
         heroCtaSecondary.querySelector("span").textContent = slide.ctaSecondaryText;
         heroCtaSecondary.href = slide.ctaSecondaryHref;
-        heroImage.src = slide.image;
-        heroImage.alt = slide.imageAlt;
+
+        if (slide.mediaType === "video" && heroVideo) {
+          if (heroImage) heroImage.classList.add("d-none");
+          heroVideo.classList.remove("d-none");
+          if (slide.poster) heroVideo.poster = slide.poster;
+          if (slide.video && heroVideo.getAttribute("src") !== slide.video) {
+            heroVideo.src = slide.video;
+          }
+          heroVideo.play().catch(() => {});
+        } else {
+          if (heroVideo) {
+            heroVideo.pause();
+            heroVideo.classList.add("d-none");
+          }
+          if (heroImage) {
+            heroImage.classList.remove("d-none");
+            heroImage.src = slide.image;
+            heroImage.alt = slide.imageAlt;
+          }
+        }
+
         heroCurrent.textContent = String(idx + 1).padStart(2, "0");
         heroTotal.textContent = String(heroSlides.length).padStart(2, "0");
       }

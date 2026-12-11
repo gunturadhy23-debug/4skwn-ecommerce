@@ -26,8 +26,25 @@ $firstShowcase = $showcaseProducts[0];
       </div>
 
       <div class="col-lg-7 order-1 order-lg-2">
+        <?php $isFirstVideo = ($firstSlide['mediaType'] ?? 'image') === 'video'; ?>
         <div class="hero-media-frame">
-          <img id="hero-image" src="<?= base_url($firstSlide['image']) ?>" alt="<?= esc($firstSlide['imageAlt']) ?>">
+          <video
+            id="hero-video"
+            class="<?= $isFirstVideo ? '' : 'd-none' ?>"
+            src="<?= $isFirstVideo ? base_url($firstSlide['video']) : '' ?>"
+            poster="<?= base_url($firstSlide['poster'] ?? $firstSlide['image']) ?>"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-label="<?= esc($firstSlide['imageAlt']) ?>">
+          </video>
+          <img
+            id="hero-image"
+            class="<?= $isFirstVideo ? 'd-none' : '' ?>"
+            src="<?= base_url($firstSlide['image']) ?>"
+            alt="<?= esc($firstSlide['imageAlt']) ?>">
         </div>
         <div class="hero-slider-controls">
           <div class="slide-counter" aria-label="Posisi slide hero">
@@ -188,6 +205,12 @@ $firstShowcase = $showcaseProducts[0];
 <?php
 $slidesPayload = array_map(static function (array $s): array {
     $s['image'] = base_url($s['image']);
+    if (! empty($s['video'])) {
+        $s['video'] = base_url($s['video']);
+    }
+    if (! empty($s['poster'])) {
+        $s['poster'] = base_url($s['poster']);
+    }
 
     return $s;
 }, $heroSlides);
@@ -215,5 +238,5 @@ $showcasePayload = array_map(static function (array $p): array {
       'showcaseProducts' => $showcasePayload,
   ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?>;
 </script>
-<script src="<?= base_url('assets/js/home.js?v=5') ?>"></script>
+<script src="<?= base_url('assets/js/home.js?v=6') ?>"></script>
 <?= $this->endSection() ?>

@@ -372,10 +372,13 @@ img {
   min-height: 480px;
 }
 
-.hero-media-frame img {
+.hero-media-frame img,
+.hero-media-frame video {
   max-height: 560px;
   width: auto;
+  max-width: 100%;
   object-fit: contain;
+  display: block;
   transition: opacity var(--transition-smooth);
 }
 
@@ -1156,13 +1159,24 @@ img {
 /* Responsive Adjustments (Tablet 768px & Mobile 390px) */
 @media (max-width: 991.98px) {
   .hero-section {
-    padding-top: 1.5rem;
-    padding-bottom: 2.5rem;
+    padding-top: 0.75rem;
+    padding-bottom: 2.25rem;
   }
 
   .hero-media-frame {
-    min-height: 360px;
-    margin-top: 2rem;
+    min-height: auto;
+    margin-top: 0;
+    align-items: center;
+  }
+
+  .hero-media-frame video {
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+  }
+
+  .hero-media-frame img {
+    max-height: 420px;
   }
 
   .hero-vertical-label {
